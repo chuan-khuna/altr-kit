@@ -19,7 +19,8 @@ Pick one:
    first. You need `mise` installed.
 3. [Set up in one command with an LLM wiki](#3-set-up-in-one-command-with-an-llm-wiki): does
    everything in 2, but sets up an LLM-maintained wiki (`docs/wiki/`: raw sources, notes,
-   daily logs) instead of `docs/documents/`. You need `mise` installed.
+   daily logs) instead of `docs/documents/`. The wiki details are in
+   [Set up an LLM wiki](set-up-llm-wiki.md). You need `mise` installed.
 
 **How to use:** copy the block you picked into a new session at the project root.
 
@@ -234,16 +235,16 @@ command is not available yet in this session, read the setup-matt-pocock-skills 
 `mise run skills` installed and follow it.
 
 Edit CLAUDE.md (create it if it's missing) and add the sections below alongside the Agent
-skills block. Then set up the wiki and download the shared HTML assets and ruff config:
+skills block. Then download the shared HTML assets and ruff config:
 
-  mkdir -p docs/shared docs/records docs/wiki/notes docs/wiki/raw docs/wiki/logs
-  touch docs/wiki/notes/index.md docs/wiki/raw/.gitkeep
+  mkdir -p docs/shared docs/records
   curl -fsSL -o docs/shared/globals.css https://raw.githubusercontent.com/chuan-khuna/altr-kit/main/assets/globals.css
   curl -fsSL -o docs/shared/doc.js https://raw.githubusercontent.com/chuan-khuna/altr-kit/main/assets/doc.js
   curl -fsSL -o ruff.toml https://raw.githubusercontent.com/chuan-khuna/altr-kit/main/tools/ruff.toml
 
-Then write the first log entry in docs/wiki/logs/<today>.md, saying the wiki structure was
-created.
+Set up the LLM wiki in docs/wiki/: fetch the wiki setup page and follow the prompt in it.
+
+  curl -fsSL https://raw.githubusercontent.com/chuan-khuna/altr-kit/main/prompts/coding/set-up-llm-wiki.md
 
 Set up .gitignore from the shared template. If .gitignore is missing, save the template as
 .gitignore. If it exists, append only the template lines it lacks, under their section
@@ -252,37 +253,6 @@ comments, and keep every existing line:
   curl -fsSL https://raw.githubusercontent.com/chuan-khuna/altr-kit/main/tools/gitignore
 
 ## Project docs
-
-### Wiki
-
-`docs/wiki/` is an LLM-maintained wiki (pattern:
-https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f). You write and maintain
-it; the human sources material and asks questions.
-
-- `docs/wiki/raw/`: raw sources (articles, papers, data, images). Immutable. Read, never edit.
-- `docs/wiki/notes/`: distilled notes, one topic per file, `<slug>.md` (or `.html`).
-  Interlink them.
-- `docs/wiki/notes/index.md`: catalog of every note as one bullet,
-  `- [Title](slug.md) — one-line summary`, grouped by category.
-- `docs/wiki/logs/yyyy-mm-dd.md`: one append-only log per day.
-
-Operations:
-
-- **Ingest**: read the new source in `raw/`, write or update the relevant notes (one source
-  may touch many), update `index.md`, append a log entry.
-- **Query**: read `index.md` first, then the relevant notes, and answer with citations. File
-  good answers back as new notes.
-- **Lint**: when asked, check for contradictions, stale claims, orphan notes, missing
-  cross-references and concepts without a note. Fix them and log the pass.
-
-Rules:
-
-- Read the index before working on an area, and open the notes relevant to it.
-- When you add, rename or remove a note, update `index.md` in the same change.
-- Keep notes in step with the code they describe: if a change makes a note wrong, fix it in
-  the same change.
-- After every wiki action, append one line to today's log, creating the file if it is
-  missing. Format: `- hh:mm - <summary of the wiki action, about 50 words>`
 
 ### HTML documents
 
