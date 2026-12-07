@@ -4,9 +4,8 @@ Install the Claude Code plugins and skills that the coding prompts use. Do this 
 [Set up a project](setup-project.md).
 
 **How to use:** copy this whole file (the raw markdown) into a new Claude Code session at the
-project root. (For the `user` scope, any folder is fine.) The agent follows [Install](#install):
-it asks which plugins and skills you want and at which scope, then runs the commands. You can
-also run the commands yourself.
+project root. (For the `user` scope, any folder is fine.) The agent then runs the steps in
+[Install](#install). You can also run the commands yourself.
 
 ## Plugins
 
@@ -27,12 +26,13 @@ also run the commands yourself.
 - altr-skills: [chuan-khuna/altr-stack](https://github.com/chuan-khuna/altr-stack) - Writing
   skills: explainer, resume, technical-writing and unslop.
 
-Matt Pocock skills, pstack and Obsidian are installed by default. Each plugin installs with two
-commands, using the values from the table:
+Install each plugin with these commands, using the values from the table. `update` fetches the
+latest version; run it again later to upgrade.
 
 ```sh
 claude plugin marketplace add <marketplace> --scope <scope>
 claude plugin install <install namespace> --scope <scope>
+claude plugin update <install namespace> --scope <scope>
 ```
 
 ## 9arm skills
@@ -40,9 +40,9 @@ claude plugin install <install namespace> --scope <scope>
 [thananon/9arm-skills](https://github.com/thananon/9arm-skills) - Engineering skills for
 debugging, code review, post-mortems and writing for leadership.
 
-This repo is not a plugin marketplace, so you install the skills with `bunx`. They go in at
-the user level (`~/.claude/skills/`), so you get them in every project. They are installed by
-default.
+The repo has no plugin marketplace, so the skills install with `bunx`. The `-g` flag puts them
+at the user level (`~/.claude/skills/`), whatever scope the plugins use: they work in every
+project and leave no files in it. Upgrade later with `bunx skills update -g`.
 
 | Skill | What it does |
 | --- | --- |
@@ -55,49 +55,40 @@ default.
 bunx skills add thananon/9arm-skills -g -a claude-code -s debug-mantra -s scrutinize -s post-mortem -s management-talk -y
 ```
 
-The repo has two more skills, `qwen-agent` and `qwenchance`. The command leaves them out.
-`qwen-agent` needs the author's own `claude-9arm` command.
+The command leaves out the repo's other two skills: `qwen-agent`, which needs the author's own
+`claude-9arm` command, and `qwenchance`.
 
 ## Choose a scope
 
-The scope applies to plugins. The 9arm skills always install at the user level.
-
 | Scope | Settings file | Who gets it | Commit it? |
 | --- | --- | --- | --- |
-| `local` | `.claude/settings.local.json` | Only you, only in this project | No (gitignored) |
+| `local` | `.claude/settings.local.json` | Only you, in this project. Good for trying a plugin. | No (gitignored) |
 | `project` | `.claude/settings.json` | Everyone who opens this project | Yes |
 | `user` | `~/.claude/settings.json` | Only you, in every project | — |
 
-- Use `local` to try a plugin in one project without changing the project for others.
-- Use `project` when the whole team uses the plugin in this project.
-- Use `user` when you want the plugin everywhere.
+At every scope the plugin files live in `~/.claude/plugins/cache/`. The settings file only
+turns the plugin on, so the project never holds plugin files.
 
 ## Install
 
-If you are an agent following this file, ask the user steps 1 and 2 before you run any
-command.
-
-1. Pick the plugins and skills. The defaults are Matt Pocock skills, pstack, Obsidian and the
-   9arm skills.
-2. Pick a scope for the plugins: `local`, `project` or `user`. The default is `local`.
-3. For each plugin, run the two commands under [Plugins](#plugins) with your scope, then
-   `claude plugin update <install namespace> --scope <scope>` to get the latest version. Run
-   them from the project root, except for the `user` scope. Run `update` again later to
-   upgrade.
-4. For the 9arm skills, run the `bunx` command under [9arm skills](#9arm-skills) from any
-   folder. To upgrade them later, run `bunx skills update -g`.
-5. If a command fails, stop and read the error.
-6. For the `project` scope, commit `.claude/settings.json`.
-7. Start a new Claude Code session. Plugins and skills load only in a new session.
-8. If you installed Matt Pocock skills, run `/setup-matt-pocock-skills`. A prompt in
-   [Set up a project](setup-project.md) can run it for you.
-9. If you installed pstack, run `/setup-pstack` to choose which models pstack uses for each
-   role.
-
-Example: pstack at the `local` scope.
-
-```sh
-claude plugin marketplace add cursor/plugins --scope local
-claude plugin install pstack@cursor-plugins --scope local
-claude plugin update pstack@cursor-plugins --scope local
-```
+1. Ask the user two questions together, and wait for both answers:
+   - Which plugins and skills to install. Show the four plugins and the 9arm skills, with the
+     defaults selected: Matt Pocock skills, pstack, Obsidian and the 9arm skills.
+   - Which scope for the plugins: `local`, `project` or `user` (see
+     [Choose a scope](#choose-a-scope)). The default is `local`.
+2. For each plugin the user picked, run the three commands under [Plugins](#plugins) with the
+   chosen scope.
+3. If the user picked the 9arm skills, run the command under [9arm skills](#9arm-skills).
+4. If a command fails, stop and show the user the error. One known failure:
+   `marketplace add obsidianmd/obsidian-skills` says the source "doesn't match its
+   extraKnownMarketplaces entry". The user's `~/.claude/settings.json` still names the repo's
+   old home, `kepano/obsidian-skills`. Offer to change that entry to
+   `obsidianmd/obsidian-skills`, then run the command again.
+5. Once every picked plugin and skill is installed, tell the user:
+   - which plugins you installed and at which scope, and whether you installed the 9arm skills;
+   - for the `project` scope, that `.claude/settings.json` changed and needs a commit;
+   - to start a new Claude Code session, because plugins and skills load only in a new
+     session;
+   - then to run `/setup-matt-pocock-skills` if they installed Matt Pocock skills (or let
+     [Set up a project](setup-project.md) run it), and `/setup-pstack` if they installed
+     pstack, to choose the model pstack uses for each role.
