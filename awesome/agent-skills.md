@@ -6,13 +6,12 @@
 [tools]
 bun = "1.4.4"
 
-[tasks.skills]
+[tasks.setup-agent-tools]
 description = "Install the agent skills"
 run = [
-  "claude plugin marketplace add anthropics/claude-plugins-official --scope project",
-  "claude plugin install mattpocock-skills@claude-plugins-official --scope project",
-  "claude plugin update mattpocock-skills@claude-plugins-official --scope project",
-  "bunx skills add thananon/9arm-skills --agent 'universal' --agent 'claude-code' -y -p",
+  "claude plugin marketplace add anthropics/claude-plugins-official --scope local",
+  "claude plugin install mattpocock-skills@claude-plugins-official --scope local",
+  "bunx skills add thananon/9arm-skills --skill debug-mantra --skill scrutinize --skill post-mortem --skill management-talk",
 ]
 ```
 
