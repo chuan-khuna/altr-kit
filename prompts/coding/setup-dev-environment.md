@@ -1,12 +1,22 @@
 # Set up the dev environment
 
-How to install the plugins that the coding prompts use. Do this before you run
-[Set up a project](setup-project.md).
+A prompt that installs the Claude Code plugins that the coding prompts use. Do this before you
+run [Set up a project](setup-project.md).
 
-| Plugin | Marketplace | Used for |
-| --- | --- | --- |
-| [Matt Pocock skills](#matt-pocock-skills) | `claude-plugins-official` | `/setup-matt-pocock-skills`, `/implement`, `/tdd`, `/code-review` and the other skills the prompts call |
-| [pstack](#pstack) | `cursor-plugins` | Playbooks for bug fixes, features, refactors and performance work |
+**How to use:** copy the prompt into a new Claude Code session at the project root. (For the
+`user` scope, any folder is fine.) The agent asks which plugins to install and at which scope,
+then runs the commands.
+
+## Plugins
+
+| Plugin | Install as | Marketplace on GitHub | Default | Used for |
+| --- | --- | --- | --- | --- |
+| Matt Pocock skills | `mattpocock-skills@claude-plugins-official` | `anthropics/claude-plugins-official` | Yes | `/setup-matt-pocock-skills`, `/implement`, `/tdd`, `/code-review` and the other skills the prompts call |
+| pstack | `pstack@cursor-plugins` | `cursor/plugins` | Yes | Playbooks for bug fixes, features, refactors and performance work |
+| Obsidian | `obsidian@obsidian-skills` | `obsidianmd/obsidian-skills` | Yes | Working with Obsidian vaults, notes and file formats |
+| altr-skills | `altr-skills@altr-stack` | `chuan-khuna/altr-stack` | No | Writing skills: explainer, resume, technical-writing and unslop |
+| Emil Kowalski | `emil@emilkowalski` | `emilkowalski/skills` | No | UI skills, mostly about animation |
+| Expo | `expo@claude-plugins-official` | `anthropics/claude-plugins-official` | No | Expo and React Native apps; also sets up the Expo MCP server |
 
 ## Choose a scope
 
@@ -20,66 +30,68 @@ How to install the plugins that the coding prompts use. Do this before you run
 - Use `project` when the whole team uses the plugin in this project.
 - Use `user` when you want the plugin everywhere.
 
-Each plugin installs with three commands. The first adds the marketplace. The second installs
-the plugin. The third updates the plugin to the latest version; run it again later to upgrade.
+## Prompt
 
-## Matt Pocock skills
+````text
+Install Claude Code plugins for me. Before you run any command, ask me two questions:
 
-[Matt Pocock's skills](https://github.com/mattpocock/skills) come as the `mattpocock-skills`
-plugin in Anthropic's `claude-plugins-official` marketplace (`anthropics/claude-plugins-official`
-on GitHub).
+1. Which plugins do I want? Show me the list below, with the default ones selected.
+2. Which scope: local, project or user? The default is local.
 
-### Install
+Plugins (install as · marketplace on GitHub · what it is for):
 
-1. Go to the project root. (Skip this step for the `user` scope.)
-2. Run the three commands for your scope.
+- mattpocock-skills@claude-plugins-official · anthropics/claude-plugins-official · default.
+  Matt Pocock's workflow skills: /setup-matt-pocock-skills, /tdd, /code-review and more.
+- pstack@cursor-plugins · cursor/plugins · default.
+  Playbooks for bug fixes, features, refactors and performance work.
+- obsidian@obsidian-skills · obsidianmd/obsidian-skills · default.
+  Skills for Obsidian vaults, notes and file formats.
+- altr-skills@altr-stack · chuan-khuna/altr-stack.
+  Writing skills: explainer, resume, technical-writing and unslop.
+- emil@emilkowalski · emilkowalski/skills.
+  Emil Kowalski's UI skills, mostly about animation.
+- expo@claude-plugins-official · anthropics/claude-plugins-official.
+  Expo and React Native skills; also sets up the Expo MCP server.
 
-**Local** (or run `mise run skills` with [`tools/mise.toml`](../../tools/mise.toml), which also
-installs the 9arm skills)
+For each plugin I pick, run these three commands with my scope. Add each marketplace only
+once, even when two plugins come from the same one:
 
-```sh
-claude plugin marketplace add anthropics/claude-plugins-official --scope local
-claude plugin install mattpocock-skills@claude-plugins-official --scope local
-claude plugin update mattpocock-skills@claude-plugins-official --scope local
-```
+  claude plugin marketplace add <marketplace on GitHub> --scope <scope>
+  claude plugin install <install as> --scope <scope>
+  claude plugin update <install as> --scope <scope>
 
-**Project**
+If a command fails, stop and show me the error.
 
-```sh
-claude plugin marketplace add anthropics/claude-plugins-official --scope project
-claude plugin install mattpocock-skills@claude-plugins-official --scope project
-claude plugin update mattpocock-skills@claude-plugins-official --scope project
-```
+If I pick mattpocock-skills and the project has old copies of those skills from
+`bunx skills add mattpocock/skills` (in .agents/skills/ and .claude/skills/, with entries in
+skills-lock.json), list them and ask me before you delete them, so each skill exists only once.
 
-**User**
+When you finish, tell me:
+- which plugins you installed, and at which scope;
+- for the project scope, that .claude/settings.json changed and I should commit it;
+- to start a new session so the plugins load, then to run /setup-matt-pocock-skills and
+  /setup-pstack for the plugins I installed that have them.
+````
 
-```sh
-claude plugin marketplace add anthropics/claude-plugins-official --scope user
-claude plugin install mattpocock-skills@claude-plugins-official --scope user
-claude plugin update mattpocock-skills@claude-plugins-official --scope user
-```
+## After you install
 
-If you installed these skills before with `bunx skills add mattpocock/skills`, delete those
-copies (in `.agents/skills/` and `.claude/skills/`, and their entries in `skills-lock.json`)
-so that each skill exists only once.
+1. Start a new Claude Code session. Plugins load only in a new session.
+2. If you installed Matt Pocock skills, run `/setup-matt-pocock-skills`. A prompt in
+   [Set up a project](setup-project.md) can run it for you.
+3. If you installed pstack, run `/setup-pstack` to choose which models pstack uses for each
+   role.
 
-### Configure
+## Run the commands yourself
 
-1. Start a new Claude Code session.
-2. Run `/setup-matt-pocock-skills`, or use a prompt in [Set up a project](setup-project.md),
-   which runs it for you.
+To install a plugin without the prompt, use the values in the [Plugins](#plugins) table.
 
-## pstack
+1. Go to the project root. Skip this step for the `user` scope.
+2. Add the marketplace: `claude plugin marketplace add <marketplace on GitHub> --scope <scope>`.
+3. Install the plugin: `claude plugin install <install as> --scope <scope>`.
+4. Update the plugin to the latest version: `claude plugin update <install as> --scope <scope>`.
+   Run this command again later to upgrade.
 
-pstack is Cursor's plugin of agent skills and subagents. It comes from the `cursor-plugins`
-marketplace (`cursor/plugins` on GitHub).
-
-### Install
-
-1. Go to the project root. (Skip this step for the `user` scope.)
-2. Run the three commands for your scope.
-
-**Local** (or run `mise run pstack` with [`tools/mise.toml`](../../tools/mise.toml))
+Example: pstack at the `local` scope.
 
 ```sh
 claude plugin marketplace add cursor/plugins --scope local
@@ -87,23 +99,6 @@ claude plugin install pstack@cursor-plugins --scope local
 claude plugin update pstack@cursor-plugins --scope local
 ```
 
-**Project**
-
-```sh
-claude plugin marketplace add cursor/plugins --scope project
-claude plugin install pstack@cursor-plugins --scope project
-claude plugin update pstack@cursor-plugins --scope project
-```
-
-**User**
-
-```sh
-claude plugin marketplace add cursor/plugins --scope user
-claude plugin install pstack@cursor-plugins --scope user
-claude plugin update pstack@cursor-plugins --scope user
-```
-
-### Configure
-
-1. Start a new Claude Code session.
-2. Run `/setup-pstack` to choose which models pstack uses for each role.
+If you installed Matt Pocock skills before with `bunx skills add mattpocock/skills`, delete
+those copies (in `.agents/skills/` and `.claude/skills/`, and their entries in
+`skills-lock.json`) so that each skill exists only once.
