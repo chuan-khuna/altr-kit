@@ -20,7 +20,7 @@ Pick one:
 3. [Set up in one command with an LLM wiki](#3-set-up-in-one-command-with-an-llm-wiki): does
    everything in 2, but sets up an LLM-maintained wiki (`docs/wiki/`: raw sources, notes,
    daily logs) instead of `docs/documents/`. The wiki details are in
-   [Set up an LLM wiki](set-up-llm-wiki.md). You need `mise` installed.
+   [Set up an LLM wiki](setup-llm-wiki.md). You need `mise` installed.
 
 **How to use:** copy the block you picked into a new session at the project root.
 
@@ -248,7 +248,7 @@ skills block. Then download the shared HTML assets and ruff config:
 
 Set up the LLM wiki in docs/wiki/: fetch the wiki setup page and follow the prompt in it.
 
-  curl -fsSL https://raw.githubusercontent.com/chuan-khuna/altr-kit/main/prompts/coding/set-up-llm-wiki.md
+  curl -fsSL https://raw.githubusercontent.com/chuan-khuna/altr-kit/main/prompts/coding/setup-llm-wiki.md
 
 Set up .gitignore from the shared template. If .gitignore is missing, save the template as
 .gitignore. If it exists, append only the template lines it lacks, under their section

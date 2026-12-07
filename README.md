@@ -11,7 +11,7 @@ A collection of tool configs, code snippets and prompt snippets that I reuse acr
 
 - [Set up the dev environment](prompts/coding/setup-dev-environment.md) — copy it into Claude Code to install the plugins you pick (Matt Pocock skills, pstack and Obsidian by default) at local, project or user scope, and the 9arm skills at the user level with `bunx`.
 - [Set up a project](prompts/coding/setup-project.md) — sets up local-issue skills and adds project docs, HTML document rules, records and tool conventions to `CLAUDE.md`. Includes a one-command variant that also installs mise tools and skills.
-- [Set up an LLM wiki](prompts/coding/set-up-llm-wiki.md) — adds an LLM-maintained wiki in `docs/wiki/` (raw sources, notes, daily logs) to a project. Option 3 of Set up a project runs it.
+- [Set up an LLM wiki](prompts/coding/setup-llm-wiki.md) — adds an LLM-maintained wiki in `docs/wiki/` (raw sources, notes, daily logs) to a project. Option 3 of Set up a project runs it.
 - [Implement tickets](prompts/coding/implement.md) — works through a feature's tickets one at a time, with a fresh subagent per ticket.
 
 ## Tools
