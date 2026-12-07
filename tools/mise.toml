@@ -3,3 +3,11 @@ bun = "1.4.4"
 just = "1.59"
 node = "26"
 uv = "0.13"
+
+[tasks.setup-agent-tools]
+description = "Install the agent skills"
+run = [
+  "claude plugin marketplace add anthropics/claude-plugins-official --scope local",
+  "claude plugin install mattpocock-skills@claude-plugins-official --scope local",
+  "bunx skills add thananon/9arm-skills --skill debug-mantra --skill scrutinize --skill post-mortem --skill management-talk",
+]

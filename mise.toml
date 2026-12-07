@@ -4,22 +4,12 @@ just = "1.59"
 node = "26"
 uv = "0.13"
 
-[tasks.skills]
-description = "Install the agent skills: the mattpocock-skills plugin (claude-plugins-official marketplace), the obsidian plugin (obsidian-skills marketplace) and the 9arm skills"
+[tasks.setup-agent-tools]
+description = "Install the agent skills"
 run = [
-  "claude plugin marketplace add anthropics/claude-plugins-official --scope project",
-  "claude plugin install mattpocock-skills@claude-plugins-official --scope project",
-  # "claude plugin update mattpocock-skills@claude-plugins-official --scope project",
-  "claude plugin marketplace add obsidianmd/obsidian-skills --scope project",
-  "claude plugin install obsidian@obsidian-skills --scope project",
-  # "claude plugin update obsidian@obsidian-skills --scope project",
+  "claude plugin marketplace add anthropics/claude-plugins-official --scope local",
+  "claude plugin install mattpocock-skills@claude-plugins-official --scope local",
+  "claude plugin marketplace add obsidianmd/obsidian-skills --scope local",
+  "claude plugin install obsidian@obsidian-skills --scope local",
   "bunx skills add thananon/9arm-skills --skill debug-mantra --skill scrutinize --skill post-mortem --skill management-talk",
-]
-
-[tasks.plugins]
-description = "Install the local altr-skills plugin (altr-stack marketplace)"
-run = [
-  "claude plugin marketplace add chuan-khuna/altr-stack --scope project",
-  "claude plugin install altr-skills@altr-stack --scope project",
-  "claude plugin update altr-skills@altr-stack --scope project",
 ]
