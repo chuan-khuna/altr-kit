@@ -15,8 +15,6 @@ then runs the commands.
 | pstack | `pstack@cursor-plugins` | `cursor/plugins` | Yes | Playbooks for bug fixes, features, refactors and performance work |
 | Obsidian | `obsidian@obsidian-skills` | `obsidianmd/obsidian-skills` | Yes | Working with Obsidian vaults, notes and file formats |
 | altr-skills | `altr-skills@altr-stack` | `chuan-khuna/altr-stack` | No | Writing skills: explainer, resume, technical-writing and unslop |
-| Emil Kowalski | `emil@emilkowalski` | `emilkowalski/skills` | No | UI skills, mostly about animation |
-| Expo | `expo@claude-plugins-official` | `anthropics/claude-plugins-official` | No | Expo and React Native apps; also sets up the Expo MCP server |
 
 ## Choose a scope
 
@@ -48,13 +46,8 @@ Plugins (install as · marketplace on GitHub · what it is for):
   Skills for Obsidian vaults, notes and file formats.
 - altr-skills@altr-stack · chuan-khuna/altr-stack.
   Writing skills: explainer, resume, technical-writing and unslop.
-- emil@emilkowalski · emilkowalski/skills.
-  Emil Kowalski's UI skills, mostly about animation.
-- expo@claude-plugins-official · anthropics/claude-plugins-official.
-  Expo and React Native skills; also sets up the Expo MCP server.
 
-For each plugin I pick, run these three commands with my scope. Add each marketplace only
-once, even when two plugins come from the same one:
+For each plugin I pick, run these three commands with my scope:
 
   claude plugin marketplace add <marketplace on GitHub> --scope <scope>
   claude plugin install <install as> --scope <scope>
