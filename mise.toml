@@ -5,7 +5,7 @@ node = "26"
 uv = "0.13"
 
 [tasks.setup-agent-tools]
-description = "Install the agent skills: the mattpocock-skills plugin (claude-plugins-official marketplace), the obsidian plugin (obsidian-skills marketplace) and the 9arm skills"
+description = "Install the agent skills"
 run = [
   "claude plugin marketplace add anthropics/claude-plugins-official --scope local",
   "claude plugin install mattpocock-skills@claude-plugins-official --scope local",
