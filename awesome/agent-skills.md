@@ -7,16 +7,18 @@
 bun = "1.4.4"
 
 [tasks.skills]
-description = "Install the vendored agent skills"
+description = "Install the agent skills"
 run = [
-  "bunx skills add mattpocock/skills#v1.3.2  --agent 'universal' --agent 'claude-code' -y -p",
+  "claude plugin marketplace add anthropics/claude-plugins-official --scope project",
+  "claude plugin install mattpocock-skills@claude-plugins-official --scope project",
+  "claude plugin update mattpocock-skills@claude-plugins-official --scope project",
   "bunx skills add thananon/9arm-skills --agent 'universal' --agent 'claude-code' -y -p",
 ]
 ```
 
 ## Coding
 
-- [mattpocock/skills](https://github.com/mattpocock/skills) — Workflow skills such as grill-me, grill-with-docs and handoff.
+- [mattpocock/skills](https://github.com/mattpocock/skills) — Workflow skills such as grill-me, grill-with-docs and handoff. Install in Claude Code as a plugin with `claude plugin install mattpocock-skills@claude-plugins-official`.
 - [thananon/9arm-skills](https://github.com/thananon/9arm-skills) — Engineering skills for debugging, post-mortems, code review and delegating simple tasks.
 - [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) — A CLAUDE.md with four coding rules: think first, keep it simple, make surgical changes, work to a goal.
 - [github/awesome-copilot](https://github.com/github/awesome-copilot) — Community collection of agent instructions and skills, including git-commit.
@@ -25,7 +27,7 @@ run = [
 ## Documentation
 
 - [anthropics/skills](https://github.com/anthropics/skills) — Anthropic's official skills, including doc-coauthoring and frontend-design.
-- [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) — Skills for working with Obsidian vaults, notes and formats.
+- [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) — Skills for working with Obsidian vaults, notes and formats. Install in Claude Code as a plugin with `claude plugin marketplace add obsidianmd/obsidian-skills`, then `claude plugin install obsidian@obsidian-skills`.
 - [Karpathy — LLM wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) · [post](https://x.com/karpathy/status/2040470801506541998) — An idea file, not a skill: paste it into your agent and it builds a markdown wiki from your sources with you. You keep the raw sources; the agent writes and links summary, entity and concept pages, keeps an `index.md` and `log.md`, answers questions from the wiki, and checks it for contradictions and gaps. Suggests Obsidian for viewing it.
 - [narze — LLM wiki extended](https://gist.github.com/narze/2b963e5db600a52a394a9c965c21ac5b) — Fork of Karpathy's LLM wiki, also an idea file. Adds PARA folders (Projects, Areas, Resources, Archives), a `_tasks.md` in each project and area, an `inbox.md` for ideas, and a SessionEnd hook that saves agent session logs from other projects into the wiki. Keeps the rules in `AGENTS.md`, with a one-line `CLAUDE.md` that imports it. Has no ready-made templates or commands; you set it up with your agent.
 - [Open Knowledge Format](https://cloud.google.com/blog/products/data-analytics/how-the-open-knowledge-format-can-improve-data-sharing) · [GitHub](https://github.com/GoogleCloudPlatform/open-knowledge-format) — Google Cloud's open spec that turns the LLM wiki idea into a portable format. A bundle is a folder of markdown files, one per concept (table, metric, runbook and so on), each with YAML frontmatter where only `type` is required; files link to each other, with optional `index.md` and `log.md`. Comes with a proof-of-concept Python agent that builds a bundle from a BigQuery dataset with Gemini, and an HTML viewer. Free (Apache 2.0). The Google repo is deprecated; newer versions of the spec are at [open-knowledge-format/open-knowledge-format](https://github.com/open-knowledge-format/open-knowledge-format).
@@ -36,6 +38,7 @@ run = [
 - [pbakaus/impeccable](https://github.com/pbakaus/impeccable) · [site](https://impeccable.style/) — Design vocabulary and commands that improve the look of frontend output.
 - [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) — Builds polished websites with a consistent design system, real images and browser checks.
 - [nutlope/hallmark](https://github.com/nutlope/hallmark) · [site](https://www.usehallmark.com/) — Builds web pages with a non-generic look and lints them for common AI design patterns.
+- [emilkowalski/skills](https://github.com/emilkowalski/skills) · [site](https://aiforui.dev/skills) — Emil Kowalski's UI skills, mostly about animation: build, review, choreograph or remove animations, fix dropped frames and build gestures. Others cover Apple's design principles, layout shift, worst-case data and picking a UI library; learn-taste saves your design corrections as rules in `DESIGN.md`. Install in Claude Code with `/plugin marketplace add emilkowalski/skills`, then `/plugin install emil@emilkowalski`.
 - [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) — Vercel skills, including react-best-practices and web-design-guidelines.
 - [vercel/components.build](https://github.com/vercel/components.build) — Guidelines for building reusable UI components.
 - [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) — Browser automation for agents.
@@ -52,6 +55,11 @@ run = [
 - [tinycharts](https://april-zhu.com/tinycharts) — Turns a plain-language description into a hand-drawn, clickable chart whose buttons follow the rules of the real process. Free tier with 9 chart types; Pro is paid.
 - [kevintngo/statechart-art](https://github.com/kevintngo/statechart-art) — Example project, not a skill: four statecharts about a boba shop, checked in TLA+ and drawn as code-made art with a `/statechart` skill.
 - [lucasmarkes/hairline](https://github.com/lucasmarkes/hairline) · [site](https://hairline.lucasmarkes.com/skills) — A free (MIT) library of isometric line-drawing figures for the web, with two skills: hairline-create draws a new interactive figure from an idea as one HTML file, and hairline-adopt turns an SVG you already have into a similar interactive page.
+
+## Mobile
+
+- [expo/skills](https://github.com/expo/skills) · [docs](https://docs.expo.dev/skills/) — The Expo team's official skills for building, upgrading, deploying and debugging Expo and React Native apps: Expo Router, animations, native UI, data fetching, native modules and SDK upgrades. A second group covers the paid EAS services: app store builds, hosting, over-the-air updates and CI workflows. Install in Claude Code with `claude plugin install expo@claude-plugins-official`, which also sets up the Expo MCP server. MIT.
+- [Appllama/appllama-skills](https://github.com/Appllama/appllama-skills) · [site](https://appllama.io) — Two skills for building mobile app screens. appllama-usage studies the screens and flows of top-grossing apps through the Appllama MCP; appllama-app-design-skill builds native-feeling Expo / React Native screens and checks whole flows in a simulator. The design skill works without the MCP. The skills are MIT; the MCP needs a paid Pro plan.
 
 ## Data visualization
 
