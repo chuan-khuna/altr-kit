@@ -16,5 +16,5 @@ A collection of tool configs, code snippets and prompt snippets that I reuse acr
 
 ## Tools
 
-- [mise.toml](tools/mise.toml) — pinned tool versions (bun, just, node, uv) and tasks to install the agent skills (`mise run skills`) and, at local scope, the altr-skills plugin (`mise run plugins`) and pstack (`mise run pstack`).
+- [mise.toml](tools/mise.toml) — pinned tool versions (bun, just, node, uv) and tasks to install the agent skills (`mise run skills`: the mattpocock-skills plugin at local scope, plus the 9arm skills) and, at local scope, the altr-skills plugin (`mise run plugins`) and pstack (`mise run pstack`).
 - [gitignore](tools/gitignore) — basic ignore rules for OS, editor, Python, Jupyter, Node, secret and Claude Code local files. The setup prompt merges it into a project's `.gitignore`.

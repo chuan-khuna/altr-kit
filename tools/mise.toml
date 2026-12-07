@@ -5,11 +5,12 @@ node = "26"
 uv = "0.13"
 
 [tasks.skills]
-description = "Install the vendored agent skills"
+description = "Install the agent skills: the mattpocock-skills plugin for this project only (claude-plugins-official marketplace, local scope) and the 9arm skills"
 run = [
-  "bunx skills add mattpocock/skills#v1.3.2",
+  "claude plugin marketplace add anthropics/claude-plugins-official --scope project",
+  "claude plugin install mattpocock-skills@claude-plugins-official --scope project",
+  "claude plugin update mattpocock-skills@claude-plugins-official --scope project",
   "bunx skills add thananon/9arm-skills --skill debug-mantra --skill scrutinize --skill post-mortem --skill management-talk",
-  "bunx skills add cursor/plugins --skill unslop --skill technical-writing",
 ]
 
 [tasks.plugins]

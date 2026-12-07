@@ -16,7 +16,7 @@ Pick one:
    when the Matt Pocock skills are already installed.
 2. [Set up in one command](#2-set-up-in-one-command): also downloads this kit's `mise.toml`,
    installs the pinned tools (`bun`, `just`, `node`, `uv`) and installs the agent skills
-   first. You need `mise` installed.
+   (the `mattpocock-skills` plugin and the 9arm skills) first. You need `mise` installed.
 3. [Set up in one command with an LLM wiki](#3-set-up-in-one-command-with-an-llm-wiki): does
    everything in 2, but sets up an LLM-maintained wiki (`docs/wiki/`: raw sources, notes,
    daily logs) instead of `docs/documents/`. The wiki details are in
@@ -129,8 +129,10 @@ Then trust it, install the tools and install the agent skills:
   mise run skills
 
 Next, run /setup-matt-pocock-skills and use local markdown (.scratch/) to store issues. If the
-slash command is not available yet in this session, read the setup-matt-pocock-skills SKILL.md
-that `mise run skills` installed and follow it.
+slash command is not available yet in this session (a new plugin loads in the next session),
+find setup-matt-pocock-skills/SKILL.md in the mattpocock-skills plugin that `mise run skills`
+installed, under ~/.claude/plugins/cache/claude-plugins-official/mattpocock-skills/, and
+follow it.
 
 Edit CLAUDE.md (create it if it's missing) and add the sections below alongside the Agent
 skills block. Then create docs/documents/INDEX.md as an empty starter index, and download
@@ -231,8 +233,10 @@ Then trust it, install the tools and install the agent skills:
 
 Next, run /setup-matt-pocock-skills and use local markdown (.scratch/) to store issues. Keep
 the default triage labels and single-context domain docs; don't ask about them. If the slash
-command is not available yet in this session, read the setup-matt-pocock-skills SKILL.md that
-`mise run skills` installed and follow it.
+command is not available yet in this session (a new plugin loads in the next session), find
+setup-matt-pocock-skills/SKILL.md in the mattpocock-skills plugin that `mise run skills`
+installed, under ~/.claude/plugins/cache/claude-plugins-official/mattpocock-skills/, and
+follow it.
 
 Edit CLAUDE.md (create it if it's missing) and add the sections below alongside the Agent
 skills block. Then download the shared HTML assets and ruff config:
