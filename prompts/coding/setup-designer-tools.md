@@ -1,8 +1,10 @@
 # Set up designer tools
 
 Install the Claude Code plugins for UI designers and design engineers: Hallmark, Impeccable,
-Taste Skill, Emil Kowalski's skills, Matt Pocock skills and pstack. First install mise and make
-Node 26 the default Node, because the plugins' scripts run on Node.
+Taste Skill, Emil Kowalski's skills, Matt Pocock skills and pstack. First make mise the main tool
+version manager on the machine, with Node 26 from mise as the default Node, because the plugins'
+scripts run on Node. Then check that `node` really comes from mise, not from nvm or a Node
+installer.
 
 Every plugin installs at the `user` scope: it works in every project and leaves no files in any
 of them.
@@ -66,7 +68,8 @@ What the plugins need on the machine:
 ## mise and Node 26
 
 [mise](https://mise.jdx.dev/dev-tools/) installs tools such as Node and switches their versions
-per project. This setup puts mise on `PATH` in two ways:
+per project. It is the main tool version manager in this setup: `node` should come from mise,
+not from nvm or a Node installer. This setup puts mise on `PATH` in two ways:
 
 - **Activation** works in the terminal you type into, and follows each project's `mise.toml`.
 - **Shims** are small launchers in one folder on `PATH`. Editors, GUI apps and agent shells that
@@ -152,13 +155,49 @@ effect. If the current shell can't find `mise`, call it as `~/.local/bin/mise`.
 
 Upgrade later with `mise upgrade node`, which moves to the newest Node 26.x.
 
+### Check that node comes from mise
+
+Another Node on `PATH` can run in place of mise's Node: one from nvm, fnm, Volta, Homebrew, a
+Linux package or the Node.js installer. On Windows the system `Path` comes before the user
+`Path`, so a Node in the system `Path` runs instead of the mise shims. This check only reports;
+it changes nothing.
+
+Run the check in a new shell, because the shell that ran the setup keeps its old `PATH`. It
+passes when both hold:
+
+- Every `node` it lists is mise's: the one in mise's `shims` folder or under
+  `mise/installs/node`. Any other, such as one under `.nvm`, `nvm4w`, `/opt/homebrew/bin`,
+  `/usr/bin` or `Program Files\nodejs`, is another Node still on `PATH`.
+- `node -p process.execPath` prints the same path as `mise which node`, in a Node 26 folder.
+
+macOS and Linux, for zsh. The first line checks what editors and agent shells use (the shims);
+the second checks your terminal (activation). For bash, use `bash -lc` and `bash -ic`.
+
+```sh
+zsh -lc 'type -a node; node -p process.execPath'
+zsh -lic 'type -a node; node -p process.execPath'
+~/.local/bin/mise which node
+```
+
+Windows, in PowerShell. A new terminal's `Path` is the system `Path` followed by the user
+`Path`:
+
+```powershell
+$machine = [Environment]::GetEnvironmentVariable('Path', 'Machine')
+$user = [Environment]::GetEnvironmentVariable('Path', 'User')
+$env:Path = "$machine;$user"
+Get-Command node -All | ForEach-Object Source
+node -p process.execPath
+mise which node
+```
+
 ## Install
 
 1. Check what is already installed, and tell the user before you change anything:
-   - `mise --version`, `node --version`, and where `node` comes from (`command -v node`, or
-     `Get-Command node` in PowerShell).
+   - `mise --version`, `node --version`, and every `node` on `PATH` with where it comes from
+     (`type -a node`, or `Get-Command node -All` in PowerShell).
    - `claude plugin list`, for plugins from the table that are already installed. Skip those
-     in step 4.
+     in step 5.
    - Loose skill folders in `~/.claude/skills/` with the same names as the plugins' skills, such
      as `hallmark`, `impeccable`, `design-taste-frontend` or `emil-design-eng`. An earlier
      `npx skills add -g` puts them there, and Claude then loads two copies. List any you find
@@ -166,11 +205,17 @@ Upgrade later with `mise upgrade node`, which moves to the newest Node 26.x.
 2. Install mise if it is missing, and put it on `PATH`: follow
    [macOS and Linux](#macos-and-linux) or [Windows](#windows) for the user's system and shell.
 3. Run the commands in [Set Node 26](#set-node-26).
-4. For each plugin in [Plugins](#plugins), run the three commands with its values.
-5. If a command fails, stop and show the user the error.
-6. Once everything is installed, tell the user:
+4. Run the check in [Check that node comes from mise](#check-that-node-comes-from-mise). Don't
+   remove or uninstall anything. If it fails, tell the user which `node` comes first, where it
+   comes from, such as nvm or the Node.js installer, and that the plugins' scripts may run on it
+   instead of Node 26. Then go on.
+5. For each plugin in [Plugins](#plugins), run the three commands with its values.
+6. If a command fails, stop and show the user the error.
+7. Once everything is installed, tell the user:
    - the mise version, the Node version from `mise exec -- node --version`, and which startup
      files you changed;
+   - the result of the check: the path that `node -p process.execPath` printed, and any other
+     Node on `PATH` with where it comes from;
    - which plugins you installed (all at the `user` scope, in `~/.claude/settings.json`);
    - to open a new terminal and restart their editors, so the `PATH` change takes effect, and
      that `node --version` there should print v26;
