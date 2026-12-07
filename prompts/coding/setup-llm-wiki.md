@@ -4,8 +4,8 @@ A prompt that adds an LLM-maintained wiki to a project, in `docs/wiki/`. It foll
 [Karpathy's LLM wiki pattern](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f):
 you collect the sources and ask the questions; the agent writes and maintains the notes.
 
-Option 3 in [Set up a project](setup-project.md) runs this prompt for you. To add a wiki to a
-project that is already set up, paste the prompt yourself.
+Both options in [Set up a project](setup-project.md) run this prompt for you. To add a wiki to
+a project that is already set up, paste the prompt yourself.
 
 ## Wiki layout
 
