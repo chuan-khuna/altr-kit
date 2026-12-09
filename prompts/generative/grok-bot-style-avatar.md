@@ -1,3 +1,5 @@
+https://grokbot-icon-studio.serio-ai.chatgpt.site/
+
 Reinterpret the reference imageasa minimalist2D “Bot”-”style" avatar. The reference imageisused solelytopreserve thecharacter’sidentity anddistinctive features; it doesnotreplicate the original image's poses, camera distance,orSubject composition.
 
 Retain the subject’s most recognizable features, such asashair coloror primaryhair color, hairstyleorhead outline, earsorother distinctive shapes,andtypical accessories.Forhuman characters, focusonretaining hair color, the outlineofthe hairstyle,andhead accessories;foranimalsormascots, focusonretaining theprimarycolor, theoutercontourofthe head, ears,orother representative features.
