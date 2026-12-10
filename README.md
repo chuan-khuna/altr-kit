@@ -19,3 +19,7 @@ A collection of tool configs, code snippets and prompt snippets that I reuse acr
 
 - [mise.toml](tools/mise.toml) — pinned tool versions (bun, just, node, uv) and a task to install the agent skills (`mise run setup-agent-tools`: the mattpocock-skills plugin at local scope, plus the 9arm skills).
 - [gitignore](tools/gitignore) — basic ignore rules for OS, editor, Python, Jupyter, Node, secret and Claude Code local files. The setup prompt merges it into a project's `.gitignore`.
+
+## TODO / Improvements
+
+- [ ] Research [progressive disclosure](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview): Agent Skills load in stages, with only each skill's name and description at startup, the full `SKILL.md` when it is relevant, and linked files only when they are needed. See also [Skills explained](https://claude.com/resources/articles/skills-explained) for how Skills compare to prompts, Projects, MCP and subagents.
