@@ -9,6 +9,7 @@
 
 - [Overflow isometric](https://www.overflow.design/isometric/) — Isometric line icons and illustrations in several styles, to copy or drag into your designs. Also offered as a Figma plugin and an MCP server. Some drawings are free; Pro is paid.
 - [ascii.rest](https://ascii.rest/) · [GitHub](https://github.com/bas3line/ascii) — Animated ASCII art for web pages (scenes, loaders, charts, type, shapes) with no dependencies. Use it with a script tag, a React or Astro component, a TypeScript `mount()` call, or `npx ascii.rest` in a terminal. Free (MIT).
+- [Pixel Play](https://feralui.dev/pixel-play) — Playground on Sarthak Navalekar's FeralUI for pixel-art trees with real skeletons: shake a tree, drag a branch, or send a breeze or a storm through and watch the leaves fall. The trees come from [Pixel Play: Animated Trees](https://solutionb2u.itch.io/pixel-play-animated-trees), a paid sprite pack on itch.io ($7.99 or more) tagged for Unity, Godot and GameMaker.
 
 ## Avatars
 
