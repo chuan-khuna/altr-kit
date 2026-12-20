@@ -45,6 +45,7 @@ run = [
 - [Vercel agent skills docs](https://vercel.com/docs/agent-resources/skills) — Vercel's documentation for its agent skills.
 - [Müller-Brockmann grid systems](https://github.com/alex-hyperagent/hyperagent-public-skills/blob/main/skill-muller-brockmann-grid-systems.json) — Builds editorial pages on a Müller-Brockmann modular grid and checks the alignment.
 - [nexu-io/open-design](https://github.com/nexu-io/open-design) — Local-first workspace where people and agents make prototypes, sites, decks, images and videos.
+- [Elyx](https://elyx.design/) · [GitHub](https://github.com/elyx-design/agents) — Design tool built for agents. Designs are plain-text `.elyx` files kept in the repo next to the code, so they diff in Git and any agent can open them without an MCP server. A native canvas editor for macOS, Windows and Linux, with built-in agents on your own Anthropic, OpenAI or xAI account; an `elyx` CLI that lints, renders PNGs, exports CSS and tokens, and converts Figma files; and skills and plugins for Claude Code, Codex and Cursor. Install the CLI with `npm install --global @elyx-design/cli`, then the Claude Code plugin with `claude plugin marketplace add elyx-design/agents` and `claude plugin install elyx@elyx`. Left beta on 17 December 2026. The editor, CLI and plugins are free; Pro is €20 per seat a month for multiple agents on one canvas, share links and comments. The skills repo is MIT; no licence is given for the editor.
 
 ### Visual explainers
 
@@ -65,6 +66,7 @@ run = [
 ## Data visualization
 
 - [holtzy/dataviz-skills](https://github.com/holtzy/dataviz-skills) — Skills for chart code and design in d3, ggplot2 and Matplotlib, plus roast-my-chart, which reviews a finished chart and lists fixes.
+- [Iris](https://jlsteenwyk.com/iris/) · [GitHub](https://github.com/JLSteenwyk/iris) — Jacob L. Steenwyk's 17 skills for scientific figures, for Claude Code and Codex. The main skill builds a figure from your data; specialists draw original anatomy or apparatus, make graphical abstracts and infographics, check colour-blind readability, fit panels to the print width, critique a draft and trace a printed value back to its counts. Rendering uses Python 3.12, with R starters. Install with `npx skills@latest add JLSteenwyk/iris`, or in Claude Code as a plugin (`/plugin marketplace add JLSteenwyk/iris`, then `/plugin install iris@iris`). The examples use simulated data, and the journal checks cover only technical properties, not venue rules or AI disclosure. Formerly Scientific Visualization Skills. Free (MIT); third-party datasets keep their own terms.
 
 ## Other
 
